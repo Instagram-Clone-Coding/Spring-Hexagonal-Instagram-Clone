@@ -1,6 +1,6 @@
 dependencies {
-    implementation 'commons-io:commons-io:2.6'
-    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation 'commons-io:commons-io:2.22.0'
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
 }
 
 tasks.bootJar { enabled = false }

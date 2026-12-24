@@ -7,16 +7,16 @@ dependencies {
     implementation project(':instagram-domain')
     implementation project(':instagram-application')
 
-    // Release on 22 Jul 2021 (latest)
-    // https://github.com/querydsl/querydsl
-    implementation 'com.querydsl:querydsl-core:5.0.0'
-    implementation 'com.querydsl:querydsl-jpa:5.0.0'
-    implementation 'com.querydsl:querydsl-apt:5.0.0' // For converting Entity To QEntity
+    // Querydsl 5.6.1 (OpenFeign fork) - patched for CVE-2024-49203 (orderBy HQL injection)
+    // https://github.com/OpenFeign/querydsl
+    implementation 'io.github.openfeign.querydsl:querydsl-core:5.6.1'
+    implementation 'io.github.openfeign.querydsl:querydsl-jpa:5.6.1'
+    implementation 'io.github.openfeign.querydsl:querydsl-apt:5.6.1' // For converting Entity To QEntity
     api 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
     implementation group: 'it.ozimov', name: 'embedded-redis', version: '0.7.2'
 
-    runtimeOnly 'mysql:mysql-connector-java'
+    runtimeOnly 'com.mysql:mysql-connector-j:8.4.0'
 
     testImplementation 'com.h2database:h2'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -29,7 +29,7 @@ def querydslDir = "$buildDir/generated/querydsl"
 
 // QueryDSL plugin refers to here
 querydsl {
-    library = "com.querydsl:querydsl-apt"
+    library = "io.github.openfeign.querydsl:querydsl-apt:5.6.1"
     jpa = true
     querydslSourcesDir = querydslDir
 }
